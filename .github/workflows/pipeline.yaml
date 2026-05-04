@@ -18,7 +18,12 @@ jobs:
         with:
           node-version: '24'
           cache: 'npm'
-      - name: Install dependencies
+      - name: Setup .env
+        run: |
+          echo "MONGODB_URI=${{ secrets.MONGODB_URI }}" >> .env
+          echo "TEST_MONGODB_URI=${{ secrets.TEST_MONGODB_URI }}" >> .env
+          echo "SECRET=${{ secrets.SECRET }}" >> .env
+      - name: Install dependencies && build
         run: ./build.sh
       - name: Check style
         run: |
